@@ -8,6 +8,7 @@ pipeline {
       steps {
         echo "===BUILD STAGE==="
         sh 'echo "Running on: $(hostname)"'
+        stash name: 'source', includes: '**'
       }
     }
 
