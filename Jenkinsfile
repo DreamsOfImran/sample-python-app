@@ -4,7 +4,7 @@ pipeline {
 
   stages {
     stage('Build') {
-      agent { label: 'agent-1' }
+      agent { label 'agent-1' }
       steps {
         echo "===BUILD STAGE==="
         sh 'echo "Running on: $(hostname)"'
@@ -12,7 +12,7 @@ pipeline {
     }
 
     stage('Test') {
-      agent { label: 'agent-2' }
+      agent { label 'agent-2' }
       steps {
         echo "===Test Stage==="
         sh 'echo "Running on: $(hostname)"'
@@ -24,7 +24,7 @@ pipeline {
     stage('Parallel Checks') {
       parallel {
         stage('Syntax Check') {
-          agent { label: 'agent-1' }
+          agent { label 'agent-1' }
           steps {
             unstash 'source'
             sh 'python3 -m py_compile app.py && echo "Syntax OK"'
@@ -32,7 +32,7 @@ pipeline {
         }
 
         stage("Additional Tests") {
-          agent { label: 'agent-2' }
+          agent { label 'agent-2' }
           steps {
             unstash 'source'
             sh 'python3 -m pytest test_app.py -v --tb=short'
@@ -42,7 +42,7 @@ pipeline {
     }
 
     stage('Deploy') {
-      agent { label: 'agent-1' }
+      agent { label 'agent-1' }
       steps {
         echo "===Deploy Stage==="
       }
